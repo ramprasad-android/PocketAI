@@ -24,3 +24,14 @@ dependencyResolutionManagement {
 
 rootProject.name = "PocketAI"
 include(":app")
+include(":core:common")
+include(":core:network")
+include(":core:database")
+include(":core:datastore")
+include(":core:model")
+include(":core:designsystem")
+include(":feature:chat")
+include(":feature:history")
+include(":feature:settings")
+include(":feature:tools")
+include(":build-logic")
