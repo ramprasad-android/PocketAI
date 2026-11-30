@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.rramprasad.network"
+    namespace = "com.rramprasad.core.network"
     compileSdk {
         version = release(37)
     }

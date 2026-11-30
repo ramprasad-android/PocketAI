@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.rramprasad.model"
+    namespace = "com.rramprasad.core.model"
     compileSdk {
         version = release(37)
     }

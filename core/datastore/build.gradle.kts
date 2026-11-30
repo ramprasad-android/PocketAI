@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.rramprasad.datastore"
+    namespace = "com.rramprasad.core.datastore"
     compileSdk {
         version = release(37)
     }

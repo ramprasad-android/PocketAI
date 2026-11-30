@@ -12,6 +12,9 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
+import com.rramprasad.pocketai.navigation.AppBottomNavigationBar
+import com.rramprasad.pocketai.navigation.AppNavHost
+import kotlinx.serialization.Serializable
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -20,23 +23,14 @@ fun MainScreen() {
     val navController = rememberNavController()
     Scaffold(
         modifier = Modifier,
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text("PocketAI")
-                }
-            )
-        },
         bottomBar = {
-            NavigationBar() { }
+            AppBottomNavigationBar(navController)
         }
     ) { paddingValues ->
-
         Box(modifier = Modifier
             .fillMaxSize()
             .padding(paddingValues)) {
-
+            AppNavHost(navController)
         }
-
     }
 }
