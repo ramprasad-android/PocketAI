@@ -40,6 +40,8 @@ android {
 }
 
 dependencies {
+    implementation(project(":data:chat"))
+    implementation(project(":core:domain"))
     implementation(project(":feature:chat"))
     implementation(project(":feature:history"))
     implementation(project(":feature:settings"))

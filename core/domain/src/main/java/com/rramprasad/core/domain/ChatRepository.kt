@@ -1,4 +1,5 @@
 package com.rramprasad.core.domain
 
-class ChatRepository {
+interface ChatRepository {
+    suspend fun generateAiResponse(prompt: String): String
 }
