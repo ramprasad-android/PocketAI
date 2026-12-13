@@ -10,21 +10,18 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation3.runtime.NavKey
 import com.rramprasad.feature.chat.navigation.ChatRoute
 import com.rramprasad.feature.history.navigation.HistoryRoute
 import com.rramprasad.feature.settings.navigation.SettingsRoute
 import com.rramprasad.feature.tools.navigation.ToolsRoute
 
 @Composable
-fun AppBottomNavigationBar(navController: NavHostController) {
-
+fun AppBottomNavigationBar(
+    navigationState: NavigationState,
+    navigator: Navigator
+) {
     val items = listOf(
         BottomNavItem(
             title = "Chat",
@@ -48,22 +45,13 @@ fun AppBottomNavigationBar(navController: NavHostController) {
         )
     )
 
-    val backStackEntry by navController.currentBackStackEntryAsState()
-    val currentDestination = backStackEntry?.destination
-
     NavigationBar {
         items.forEach { item ->
-            val selected = currentDestination?.hierarchy?.any { it.hasRoute(item.route::class) } == true
+            val selected = item.route == navigationState.topLevelRoute
             NavigationBarItem(
                 selected = selected,
                 onClick = {
-                    navController.navigate(item.route) {
-                        popUpTo(navController.graph.findStartDestination().id) {
-                            saveState = true
-                        }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
+                    navigator.navigate(item.route)
                 },
                 icon = {
                     Icon(item.icon, contentDescription = item.title)
@@ -73,12 +61,11 @@ fun AppBottomNavigationBar(navController: NavHostController) {
                 }
             )
         }
-
     }
 }
 
-data class BottomNavItem<T : Any>(
+data class BottomNavItem(
     val title: String,
-    val route: T,
-    val icon: ImageVector,
+    val route: NavKey,
+    val icon: ImageVector
 )

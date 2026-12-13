@@ -1,24 +1,15 @@
 package com.rramprasad.feature.chat.navigation
 
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.composable
-import androidx.navigation.navigation
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
 import com.rramprasad.feature.chat.ui.ChatScreen
 import kotlinx.serialization.Serializable
 
-fun NavGraphBuilder.chatNavGraph(
-    navController: NavHostController,
-) {
-    navigation<ChatGraph>(startDestination = ChatRoute) {
-        composable<ChatRoute> {
-            ChatScreen()
-        }
+fun EntryProviderScope<NavKey>.chatSection() {
+    entry<ChatRoute> {
+        ChatScreen()
     }
 }
 
 @Serializable
-data object ChatGraph
-
-@Serializable
-data object ChatRoute
+data object ChatRoute : NavKey
